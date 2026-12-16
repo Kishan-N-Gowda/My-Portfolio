@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <string.h>
+struct Employee {
+    int empno;
+    char name[30], department[30];
+};
+
+int main() {
+    struct Employee e[20];
+    int n, i, found = 0;
+    char dept[30];
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) {
+        printf("Enter employee number, name and department: ");
+        scanf("%d %s %s", &e[i].empno,
+              e[i].name, e[i].department);
+    }
+    printf("\nEnter department to search: ");
+    scanf("%s", dept);
+    printf("\nEmployees in %s department:\n", dept);
+    for (i = 0; i < n; i++) {
+        if (strcmp(e[i].department, dept) == 0) {
+            printf("%d %s %s\n", e[i].empno,
+                   e[i].name, e[i].department);
+            found = 1;
+        }
+    }
+    if (!found)
+        printf("No employees found");
+
+    return 0;
+}
