@@ -1,0 +1,73 @@
+#include<stdio.h>
+#include<stdlib.h>
+#define MAX 5
+
+int s[MAX];
+int top = -1;
+
+void push(int item){
+    if(top == MAX - 1){
+        printf("Stack Overflow\n");
+    }else{
+        top++;
+        s[top] = item;
+    }
+}
+
+void pop(){
+    if(top == -1){
+        printf("Stack Underflow\n");
+    }else{
+        int item = s[top];
+        top--;
+        printf("\nThe element popped is %d\n",item);
+    }
+}
+
+void display(){
+    if(top == -1){
+        printf("Stack is Empty");
+    }else{
+        for(int i=top;i>=0;i--){
+            printf("|%d|\n",s[i]);
+        }
+    }
+}
+
+int main(){
+
+    int choice,item;
+
+    while(1){
+        printf("1.Push an element to stack.\n");
+        printf("2.Pop an element from the stack.\n");
+        printf("3.Display the elements of the stack.\n");
+        printf("4.Exit.\n");
+        printf("Enter Your Choice:");
+        scanf("%d",&choice);
+
+        switch(choice){
+        case 1:
+            printf("Enter element:");
+            scanf("%d",&item);
+            push(item);
+            break;
+
+        case 2:
+            pop();
+            break;
+
+        case 3:
+            display();
+            break;
+
+        case 4:
+            exit(0);
+
+        default:
+            printf("Enter a vaild choice");
+        }
+        printf("\n");
+    }
+
+}
