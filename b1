@@ -1,0 +1,75 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Student {
+    char usn[20], name[30];
+    int semester;
+    struct Student* next;
+};
+
+int main() {
+    struct Student *head = NULL, *temp, *newnode;
+    char key[20];
+    int n, i, found = 0;
+
+    printf("Enter the number of students: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        newnode = (struct Student*)malloc(sizeof(struct Student));
+
+        printf("Enter USN, Name and Semester: ");
+        scanf("%19s %29s %d", newnode->usn,
+              newnode->name, &newnode->semester);
+
+        newnode->next = NULL;
+
+        if (head == NULL) {
+            head = newnode;
+        } else {
+            temp = head;
+
+            while (temp->next != NULL) {
+                temp = temp->next;
+            }
+
+            temp->next = newnode;
+        }
+    }
+
+    printf("\nStudent records:\n");
+
+    temp = head;
+
+    while (temp != NULL) {
+        printf("%s %s %d\n",
+               temp->usn, temp->name, temp->semester);
+
+        temp = temp->next;
+    }
+
+    printf("\nSearch student by USN: ");
+    scanf("%19s", key);
+
+    temp = head;
+
+    while (temp != NULL) {
+        if (strcmp(temp->usn, key) == 0) {
+            printf("Student Found: %s %s %d\n",
+                   temp->usn, temp->name, temp->semester);
+
+            found = 1;
+            break;
+        }
+
+        temp = temp->next;
+    }
+
+    if (!found) {
+        printf("Student not Found\n");
+    }
+
+    return 0;
+}
