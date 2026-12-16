@@ -1,0 +1,124 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef struct Node{
+    int coeff;
+    int power;
+    struct Node*next;
+}Node;
+
+Node* createHeader(){
+    Node*header=(Node*)malloc(sizeof(Node));
+    header->coeff = 0;
+    header->power = -1;
+    header->next = header;
+    return header;
+}
+
+void insertTerm(Node*header,int coeff,int power){
+    Node*newnode=(Node*)malloc(sizeof(Node));
+    newnode->coeff = coeff;
+    newnode->power = power;
+
+    Node*temp = header;
+
+    while(temp->next != header){
+        temp = temp->next;
+    }
+
+    temp->next = newnode;
+    newnode->next = header;
+}
+
+void readPoly(Node*header){
+    int degree;
+    printf("\nEnter degree of polynomial:\n");
+    scanf("%d",&degree);
+
+    for(int i=degree;i>=0;i--){
+        int coeff;
+
+        printf("Enter coeff of x^%d:",i);
+        scanf("%d",&coeff);
+        if(coeff != 0){
+        insertTerm(header,coeff,i);
+        }
+    }
+}
+
+void displayPoly(Node*header){
+    Node*temp = header->next;
+    if(temp == header){
+        printf("0\n");
+        return;
+    }
+
+    while(temp != header){
+        printf("%dx^%d",temp->coeff,temp->power);
+        temp = temp->next;
+
+        if(temp != header){
+            printf("+");
+        }
+    }
+    printf("\n");
+}
+
+Node*addPoly(Node*h1,Node*h2){
+    Node*sumHeader = createHeader();
+    Node*p1 = h1->next;
+    Node*p2 = h2->next;
+
+    while(p1 != h1 && p2 != h2){
+        if(p1->power == p2->power){
+            int coeffSum = p1->coeff + p2->coeff;
+            if(coeffSum != 0)
+                insertTerm(sumHeader,coeffSum,p1->power);
+            p1 = p1->next;
+            p2 = p2->next;
+        }else if(p1->power > p2->power){
+            insertTerm(sumHeader,p1->coeff,p1->power);
+            p1 = p1->next;
+        }else if(p1->power < p2->power){
+            insertTerm(sumHeader,p2->coeff,p2->power);
+            p2 = p2->next;
+        }
+    }
+
+    while(p1 != h1){
+        insertTerm(sumHeader,p1->coeff,p1->power);
+        p1 = p1->next;
+    }
+
+    while(p2 != h2){
+        insertTerm(sumHeader,p2->coeff,p2->power);
+        p2 = p2->next;
+    }
+    return sumHeader;
+}
+
+int main(){
+
+    Node*Poly1 = createHeader();
+    Node*Poly2 = createHeader();
+
+    printf("Polynomial 1");
+    readPoly(Poly1);
+    printf("Polynomial 1:");
+    displayPoly(Poly1);
+
+    printf("Polynomial 2");
+    readPoly(Poly2);
+    printf("Polynomial 2:");
+    displayPoly(Poly2);
+
+    Node*polySum = addPoly(Poly1,Poly2);
+    printf("Sum of Polynomial:");
+    displayPoly(polySum);
+
+    return 0;
+
+
+}
+
+
