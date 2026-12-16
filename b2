@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <string.h>
+struct Part {
+    int number;
+    char name[30];
+};
+
+int main() {
+    struct Part p[20];
+    int n, i, key, found = 0;
+    printf("Enter number of parts: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) {
+        printf("Enter part number and name: ");
+        scanf("%d %s", &p[i].number, p[i].name);
+    }
+    printf("\nMachine Parts:\n");
+    for (i = 0; i < n; i++)
+        printf("%d %s\n", p[i].number, p[i].name);
+    printf("\nEnter part number to search: ");
+    scanf("%d", &key);
+    for (i = 0; i < n; i++) {
+        if (p[i].number == key) {
+            printf("Part Found: %s", p[i].name);
+            found = 1;
+            break;
+        }
+    }
+    if (!found)
+        printf("Part not found");
+    return 0;
+}
+
