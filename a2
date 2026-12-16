@@ -1,0 +1,121 @@
+#include<stdio.h>
+#define MAX 50
+
+void createTuple(int mat[10][10],int rows,int cols,int tuple[MAX][3]){
+    int k = 1;
+    tuple[0][0] = rows;
+    tuple[0][1] = cols;
+    tuple[0][2] = 0;
+    for(int i =0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            if(mat[i][j] != 0){
+                tuple[k][0] = i;
+                tuple[k][1] = j;
+                tuple[k][2] = mat[i][j];
+                k++;
+                tuple[0][2]++;
+            }
+        }
+    }
+}
+
+void displayMatrix(int mat[10][10],int rows,int cols){
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            printf("%d ",mat[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void displayTuple(int tuple[MAX][3]){
+    int n =tuple[0][2];
+    printf("Rows  Col  Value");
+    for(int i=0;i<=n;i++){
+        printf("%d %d %d\n",tuple[i][0],tuple[i][1],tuple[i][2]);
+    }
+}
+
+void addMatrix(int a[10][10],int b[10][10],int res[10][10],int rows , int cols){
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++)
+            res[i][j]=a[i][j]+b[i][j];
+    }
+}
+
+void transpose(int mat[10][10],int tr[10][10],int rows,int cols){
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            tr[j][i]=mat[i][j];
+        }
+    }
+}
+
+int main(){
+    int i,j,rows , cols , mat1[10][10] , mat2[10][10] , res[10][10] , tr[10][10] , t1[MAX][3] , t2[MAX][3] ;
+    int tRes[MAX][3] , tTr[MAX][3];
+
+    printf("Enter the number of rows and columns");
+    scanf("%d%d",&rows,&cols);
+
+    printf("Enter elements of matrix1");
+    for(i=0;i<rows;i++){
+        for(j=0;j<cols;j++){
+            scanf("%d",&mat1[i][j]);
+        }
+    }
+
+    printf("Enter elements of matrix2");
+    for(i=0;i<rows;i++){
+        for(j=0;j<cols;j++){
+            scanf("%d",&mat2[i][j]);
+        }
+    }
+
+    printf("Matrix1(Normal Form)");
+    displayMatrix(mat1,rows,cols);
+    printf("Matrix1(3Tuple Form)");
+    createTuple(mat1,rows,cols,t1);
+    displayTuple(t1);
+
+    printf("Matrix2(Normal Form)");
+    displayMatrix(mat2,rows,cols);
+    printf("Matrix2(3Tuple Form)");
+    createTuple(mat2,rows,cols,t2);
+    412266
+    displayTuple(t2);
+
+    printf("Matrix Addition(Normal Form):");
+    addMatrix(mat1,mat2,res,rows,cols);
+    displayMatrix(res,rows,cols);
+
+    printf("Matrix Addition(3Tuple Form):");
+    createTuple(res,rows,cols,tRes);
+    displayTuple(tRes);
+
+    printf("Transpose of Matrix1(Normal Form):");
+    transpose(mat1,tr,rows,cols);
+    displayMatrix(tr,cols,rows);
+
+    printf("Transpose of Matrix1(3Tuple Form):");
+    createTuple(tr,cols,rows,tTr);
+    displayTuple(tTr);
+
+    printf("Transpose of Matrix2(Normal Form):");
+    transpose(mat2,tr,rows,cols);
+    displayMatrix(tr,cols,rows);
+
+    printf("Transpose of Matrix2(3Tuple Form):");
+    createTuple(tr,cols,rows,tTr);
+    displayTuple(tTr);
+
+    printf("Addition of Transpose Matrix(Normal Form):");
+    transpose(res,tr,rows,cols);
+    displayMatrix(tr,cols,rows);
+
+    printf("Addition of Transpose Matrix(3Tuple Form):");
+    createTuple(tr,cols,rows,tTr);
+    displayTuple(tTr);
+
+    return 0;
+}
