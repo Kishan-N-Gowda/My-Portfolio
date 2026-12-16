@@ -1,0 +1,95 @@
+#include<stdio.h>
+#include<stdlib.h>
+#define MAX 5
+
+int queue[MAX];
+int front=-1,rear=-1;
+
+int jobExist(int jobID){
+    if(front==-1)return 0;
+    int i = front;
+    while(1){
+        if(queue[i] == jobID)return 1;
+        if(i==rear)break;
+        i=(i+1)%MAX;
+    }
+    return 0;
+}
+
+void addJob(int jobID){
+    if((rear+1)%MAX == front){
+        printf("\n~~~~~~~~~~Queue OverFlow~~~~~~~~~~\n");
+        return;
+    }
+
+    if(jobExist(jobID)){
+        printf("\nJob Exists!\n");
+    }else{
+        if(front == -1)front = 0;
+        rear=(rear+1)%MAX;
+        queue[rear] = jobID;
+        printf("Job %d added Successfully\n",jobID);
+    }
+}
+
+void processJob(){
+    if(front == -1){
+        printf("\n~~~~~~~~~~Queue UnderFlow~~~~~~~~~~\n");
+    }else{
+        printf("\nJob %d Processed\n",queue[front]);
+        if(front == rear)front=rear=-1;
+        else{
+            front = (front +1)%MAX;
+        }
+    }
+}
+
+void jobCount(){
+    if(front == -1){
+        printf("\nNumber of Jobs:0\n");
+    }else{
+        int count = ((rear-front+MAX)%MAX+1);
+        printf("\nNumber of Jobs:%d\n",count);
+    }
+}
+
+int main(){
+    int choice,jobID;
+
+    while(1){
+        printf("\n~~~~~~~~~~~~~~~~PRINTER MENU~~~~~~~~~~~~~~~~~~~\n");
+        printf("1.Add a Job\n");
+        printf("2.Process a Job\n");
+        printf("3.Job Count\n");
+        printf("4.Exit\n");
+        printf("\nEnter Your Choice:");
+        scanf("%d",&choice);
+
+        switch(choice){
+
+            case 1:
+                printf("Enter JobID to Add:");
+                scanf("%d",&jobID);
+                addJob(jobID);
+                break;
+
+            case 2:
+                processJob();
+                break;
+
+            case 3:
+                jobCount();
+                break;
+
+            case 4:
+                exit(0);
+
+
+            default:
+                printf("\nEnter a valid choice!\n");
+        }
+    }
+}
+
+
+
